@@ -1,4 +1,4 @@
-<script setup lang="ts">
+il est <script setup lang="ts">
 import { capitalizeFirstLetter } from '~/utils/text'
 import type { Product } from '~/types/product'
 
@@ -28,6 +28,13 @@ const selectedImage = ref('/images/milk.jpg')
 const category = computed(() => product.value?.category ?? null)
 const subcategory = computed(() => product.value?.subcategory ?? null)
 const quantity = ref(0)
+
+const { addItem, updateQuantity, removeItem, clearCart} = useCart()
+const addToCart = () => {
+    if(!product.value || quantity.value <= 0) return
+    addItem (product.value, quantity.value)
+    quantity.value = 0
+}
 </script>
 
 <template>
@@ -84,7 +91,7 @@ const quantity = ref(0)
                         <span class="font-semibold text-3xl">{{ product.price }}€</span> 
                         <div class="flex gap-4">
                             <QuantitySelector v-model="quantity" />
-                            <PurchaseActionButton class="w-full"/>
+                            <PurchaseActionButton type="button" class="w-full" @click="addToCart"/>
                         </div>
                         <p class="flex-1 text-justify">{{ product.description }}</p>
                     </div>

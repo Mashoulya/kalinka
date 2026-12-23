@@ -2,13 +2,26 @@
 import { ref } from "vue";
 import type { Product } from "~/types/product";
 
-withDefaults(defineProps<{
+const props = withDefaults(defineProps<{
   product: Product;
   compact?: boolean;
 }>(), {
   compact: false,
 });
-const quantity = ref(0);
+
+const { items, addItem, updateQuantity } = useCart();
+
+const quantity = computed(
+  () => items.value.find(item => item.product.id === props.product.id)?.quantity ?? 0
+);
+
+const onQuantityChange = (newQuantity: number) => {
+  if (quantity.value === 0) {
+    if (newQuantity > 0) addItem(props.product, newQuantity);
+  } else {
+    updateQuantity(props.product.id, newQuantity);
+  }
+};
 </script>
 
 <template>
@@ -32,7 +45,7 @@ const quantity = ref(0);
 
       <!-- button and details -->
       <div class="flex items-center justify-between gap-1">
-        <QuantitySelector v-model="quantity" :compact="compact" />
+        <QuantitySelector :model-value="quantity" :compact="compact" @update:model-value="onQuantityChange" />
         <NuxtLink :to="{name: 'products-slug', params: {slug: product.slug}}" aria-label="Voir le détail du produit" class="shrink-0 cursor-pointer">
           <img src="/logos/icon-product-detail.svg" :class="compact ? 'h-5 w-5' : ''" />
         </NuxtLink>
