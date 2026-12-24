@@ -63,7 +63,8 @@ function handleSubcategorySelected(subcategoryId: number | null) {
           <nav aria-label="fil d'ariane">
              <ol class="flex font-medium">
                 <li>
-                    <NuxtLink to="/">Accueil</NuxtLink> >
+                    <NuxtLink to="/">Accueil</NuxtLink>
+                    <span class="mx-2" aria-hidden="true">&gt;</span>
                 </li>
                 <li class="text-red-light">
                     <NuxtLink to="/shop">Boutique</NuxtLink>
